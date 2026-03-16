@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PawDesk — Free Pet Care Tools | Dog & Cat Food Calculator, Vet Cost Estimator & More</title>
+  <meta name="description" content="Free tools for pet parents: dog & cat food calculator, pet age in human years, vet cost estimator, vaccination schedule, ideal weight checker, pet BMI and more. No ads, no signup."/>
+  <meta name="keywords" content="dog food calculator, cat food calculator, pet age calculator, human years, vet cost estimator, dog weight calculator, cat weight, vaccination schedule, pet BMI, flea treatment calculator, pet insurance, dog pregnancy calculator"/>
+  <meta name="robots" content="index, follow"/>
+  <link rel="canonical" href="https://pawdesk.vercel.app/"/>
+  <meta property="og:title" content="PawDesk — Free Tools for Pet Parents"/>
+  <meta property="og:description" content="10 free calculators for dog and cat owners. Food portions, vet costs, age, vaccines & more."/>
+  <meta property="og:type" content="website"/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"PawDesk","url":"https://pawdesk.vercel.app","description":"Free tools for American pet parents"}</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --bg:#faf6ef;--bg2:#f3ede3;--card:#ffffff;
+      --ink:#1c1a16;--border:#e5ddd0;
+      --sage:#5c7a5e;--sage2:#7a9e7c;--sage-light:#edf3ed;
+      --warm:#c17f3a;--warm-light:#fdf3e7;
+      --blush:#e8846a;--blush-light:#fdf0ec;
+      --sky:#4a8fa8;--sky-light:#eaf3f7;
+      --muted:#9a9080;--muted2:#ccc4b4;
+      --fd:'Lora',serif;--fb:'DM Sans',sans-serif;
+    }
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--ink);font-family:var(--fb);min-height:100vh;overflow-x:hidden}
+
+    /* Subtle dot pattern */
+    body::before{
+      content:'';position:fixed;inset:0;
+      background-image:radial-gradient(var(--border) 1px,transparent 1px);
+      background-size:28px 28px;
+      pointer-events:none;z-index:0;opacity:.5;
+    }
+    body>*{position:relative;z-index:1}
+
+    /* ── NAV ── */
+    nav{
+      display:flex;justify-content:space-between;align-items:center;
+      padding:1.2rem 3rem;
+      border-bottom:1px solid var(--border);
+      background:rgba(250,246,239,.95);
+      backdrop-filter:blur(12px);
+      position:sticky;top:0;z-index:100;
+    }
+    .logo{
+      display:flex;align-items:center;gap:.6rem;
+      font-family:var(--fd);font-size:1.5rem;font-weight:700;
+      color:var(--ink);letter-spacing:-.02em;
+    }
+    .logo-paw{
+      width:36px;height:36px;background:var(--sage);border-radius:12px;
+      display:flex;align-items:center;justify-content:center;font-size:1.1rem;
+    }
+    .nav-right{display:flex;align-items:center;gap:1rem}
+    .nav-chip{
+      background:var(--sage-light);color:var(--sage);
+      font-size:.72rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+      padding:.3rem .8rem;border-radius:100px;border:1px solid var(--sage2);
+    }
+
+    /* ── HERO ── */
+    .hero{
+      padding:5rem 3rem 4rem;max-width:1100px;margin:0 auto;
+      display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;
+    }
+    .hero-tag{
+      display:inline-flex;align-items:center;gap:.5rem;
+      background:var(--warm-light);color:var(--warm);
+      font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+      padding:.3rem .9rem;border-radius:100px;border:1px solid #e8c08a;
+      margin-bottom:1.5rem;
+    }
+    h1{
+      font-family:var(--fd);
+      font-size:clamp(2.8rem,5vw,4.5rem);
+      font-weight:700;line-height:1.05;
+      letter-spacing:-.03em;
+      color:var(--ink);margin-bottom:1.2rem;
+    }
+    h1 em{font-style:italic;color:var(--sage)}
+    .hero-sub{
+      font-size:1.05rem;color:var(--muted);line-height:1.7;
+      max-width:420px;margin-bottom:2rem;
+    }
+    .hero-btns{display:flex;gap:.8rem;flex-wrap:wrap}
+    .btn-primary{
+      background:var(--sage);color:#fff;
+      font-family:var(--fb);font-size:.9rem;font-weight:600;
+      padding:.8rem 1.6rem;border-radius:100px;border:none;cursor:pointer;
+      transition:background .15s,transform .1s;
+    }
+    .btn-primary:hover{background:var(--sage2);transform:translateY(-1px)}
+    .hero-trust{display:flex;gap:1.5rem;margin-top:2rem;flex-wrap:wrap}
+    .trust-item{
+      display:flex;align-items:center;gap:.4rem;
+      font-size:.78rem;color:var(--muted);font-weight:500;
+    }
+    .trust-icon{font-size:.9rem}
+
+    /* Hero illustration */
+    .hero-art{
+      display:flex;flex-direction:column;gap:1rem;
+      align-items:flex-end;
+    }
+    .art-card{
+      background:var(--card);border:1px solid var(--border);border-radius:20px;
+      padding:1.2rem 1.5rem;
+      box-shadow:0 4px 20px rgba(0,0,0,.06);
+      display:flex;align-items:center;gap:.8rem;
+      width:240px;
+      animation:float 4s ease-in-out infinite;
+    }
+    .art-card:nth-child(2){animation-delay:-1.5s;align-self:flex-start;margin-left:2rem}
+    .art-card:nth-child(3){animation-delay:-3s}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+    .art-icon{font-size:1.8rem;line-height:1}
+    .art-label{font-size:.8rem;font-weight:600;color:var(--ink)}
+    .art-val{font-size:.72rem;color:var(--muted)}
+
+    /* ── DIVIDER ── */
+    .wave-div{
+      width:100%;overflow:hidden;line-height:0;
+      background:var(--bg);
+    }
+
+    /* ── TOOLS ── */
+    .tools-section{
+      background:var(--bg2);
+      padding:4rem 3rem 5rem;
+    }
+    .ts-inner{max-width:1100px;margin:0 auto}
+    .ts-head{margin-bottom:2.5rem;text-align:center}
+    .ts-eyebrow{
+      font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+      color:var(--muted);margin-bottom:.6rem;
+    }
+    .ts-title{font-family:var(--fd);font-size:2rem;font-weight:700;letter-spacing:-.03em;color:var(--ink)}
+    .ts-title em{font-style:italic;color:var(--sage)}
+
+    .tools-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(290px,1fr));
+      gap:1rem;
+    }
+    .tcard{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:20px;
+      padding:1.8rem;
+      cursor:pointer;
+      transition:transform .15s,box-shadow .15s,border-color .15s;
+      position:relative;overflow:hidden;
+      text-align:left;width:100%;
+      font-family:var(--fb);color:var(--ink);
+    }
+    .tcard:hover{
+      transform:translateY(-3px);
+      box-shadow:0 8px 32px rgba(0,0,0,.08);
+    }
+    /* color accent top strip */
+    .tcard::before{
+      content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:20px 20px 0 0;
+    }
+    .tc-sage::before{background:var(--sage)}
+    .tc-warm::before{background:var(--warm)}
+    .tc-blush::before{background:var(--blush)}
+    .tc-sky::before{background:var(--sky)}
+    .tcard:hover{border-color:var(--muted2)}
+
+    .tc-num{font-size:.65rem;font-weight:600;color:var(--muted2);letter-spacing:.12em;text-transform:uppercase;margin-bottom:1.2rem}
+    .tc-icon-wrap{
+      width:48px;height:48px;border-radius:14px;
+      display:flex;align-items:center;justify-content:center;
+      font-size:1.5rem;margin-bottom:1rem;
+    }
+    .tc-sage .tc-icon-wrap{background:var(--sage-light)}
+    .tc-warm .tc-icon-wrap{background:var(--warm-light)}
+    .tc-blush .tc-icon-wrap{background:var(--blush-light)}
+    .tc-sky .tc-icon-wrap{background:var(--sky-light)}
+    .tc-name{font-family:var(--fd);font-size:1.05rem;font-weight:700;letter-spacing:-.02em;color:var(--ink);margin-bottom:.35rem}
+    .tc-desc{font-size:.82rem;color:var(--muted);line-height:1.55}
+    .tc-badge{
+      display:inline-block;margin-top:1rem;
+      font-size:.62rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+      padding:.2rem .6rem;border-radius:100px;
+    }
+    .tc-sage .tc-badge{background:var(--sage-light);color:var(--sage)}
+    .tc-warm .tc-badge{background:var(--warm-light);color:var(--warm)}
+    .tc-blush .tc-badge{background:var(--blush-light);color:var(--blush)}
+    .tc-sky .tc-badge{background:var(--sky-light);color:var(--sky)}
+
+    /* ── PANEL ── */
+    .pw{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-end;justify-content:center;pointer-events:none;opacity:0;transition:opacity .2s}
+    .pw.open{pointer-events:all;opacity:1}
+    .pbg{position:absolute;inset:0;background:rgba(28,26,22,.6);backdrop-filter:blur(8px)}
+    .panel{
+      position:relative;background:var(--card);
+      border:1px solid var(--border);border-bottom:none;
+      border-radius:24px 24px 0 0;
+      width:100%;max-width:640px;max-height:92vh;overflow-y:auto;
+      transform:translateY(50px);
+      transition:transform .3s cubic-bezier(.16,1,.3,1);
+      box-shadow:0 -8px 40px rgba(0,0,0,.12);
+    }
+    .pw.open .panel{transform:translateY(0)}
+    .phandle{width:36px;height:4px;background:var(--border);border-radius:2px;margin:1rem auto 0}
+    .phead{
+      display:flex;justify-content:space-between;align-items:center;
+      padding:1.3rem 2rem;border-bottom:1px solid var(--border);
+      position:sticky;top:0;background:var(--card);z-index:2;
+    }
+    .ptitle{font-family:var(--fd);font-size:1.1rem;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+    .px{
+      width:32px;height:32px;border-radius:50%;
+      background:var(--bg2);color:var(--ink);
+      border:1px solid var(--border);cursor:pointer;
+      display:flex;align-items:center;justify-content:center;
+      font-size:.85rem;transition:background .12s;font-family:var(--fb);
+    }
+    .px:hover{background:var(--border)}
+    .pbody{padding:2rem}
+
+    /* ── FORM ── */
+    .field{margin-bottom:1.1rem}
+    label{display:block;font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.45rem;font-family:var(--fb)}
+    input,select{
+      width:100%;background:var(--bg);border:1.5px solid var(--border);border-radius:12px;
+      color:var(--ink);font-family:var(--fb);font-size:.95rem;
+      padding:.72rem 1rem;outline:none;
+      transition:border-color .15s,box-shadow .15s;-webkit-appearance:none;
+    }
+    input:focus,select:focus{border-color:var(--sage);box-shadow:0 0 0 3px rgba(92,122,94,.15)}
+    option{background:var(--card)}
+    .row2{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+    .btn{
+      width:100%;padding:.85rem;margin-top:.5rem;
+      background:var(--sage);color:#fff;
+      border:none;border-radius:12px;
+      font-family:var(--fb);font-size:.95rem;font-weight:600;
+      cursor:pointer;letter-spacing:-.01em;
+      transition:background .15s,transform .1s;
+    }
+    .btn:hover{background:var(--sage2);transform:translateY(-1px)}
+
+    /* Result */
+    .rcard{
+      margin-top:1.4rem;
+      background:var(--bg);border:1.5px solid var(--border);border-radius:16px;overflow:hidden;
+    }
+    .rcard-top{padding:1.4rem;border-bottom:1px solid var(--border)}
+    .r-icon{font-size:2.2rem;margin-bottom:.5rem;display:block;animation:popIn .4s ease}
+    @keyframes popIn{from{transform:scale(0)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+    .r-label{font-size:.65rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:.3rem;font-family:var(--fb)}
+    .r-value{font-family:var(--fd);font-size:2rem;font-weight:700;letter-spacing:-.03em;color:var(--ink)}
+    .r-detail{font-size:.85rem;color:var(--muted);margin-top:.5rem;line-height:1.6}
+    .rcard-bottom{padding:1rem 1.4rem;background:var(--sage-light);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}
+    .r-tip{font-size:.78rem;color:var(--sage);font-weight:500;line-height:1.4}
+
+    /* Vaccine table */
+    .vtable{width:100%;border-collapse:collapse;margin-top:1rem;font-size:.82rem}
+    .vtable th{font-size:.62rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:.5rem .8rem;border-bottom:1.5px solid var(--border);text-align:left;font-family:var(--fb)}
+    .vtable td{padding:.55rem .8rem;border-bottom:1px solid var(--border);color:var(--ink)}
+    .vtable tr:last-child td{border-bottom:none}
+    .vtable .due{color:var(--sage);font-weight:600}
+    .vtable .overdue{color:var(--blush);font-weight:600}
+    .vtable .ok{color:var(--muted)}
+
+    /* Cost bar */
+    .cost-bar{margin-bottom:.8rem}
+    .cb-top{display:flex;justify-content:space-between;margin-bottom:.25rem;font-size:.82rem}
+    .cb-label{font-weight:500;color:var(--ink)}
+    .cb-val{font-weight:600;color:var(--warm)}
+    .cb-track{height:6px;background:var(--border);border-radius:3px;overflow:hidden}
+    .cb-fill{height:100%;background:linear-gradient(90deg,var(--sage),var(--sage2));border-radius:3px;transition:width .6s ease}
+
+    /* Weight gauge */
+    .gauge-wrap{text-align:center;padding:1rem 0}
+    .gauge-bar{
+      height:14px;border-radius:100px;margin:.8rem 0;
+      background:linear-gradient(90deg,var(--sky) 0%,var(--sage) 30%,var(--sage2) 60%,var(--warm) 80%,var(--blush) 100%);
+      position:relative;
+    }
+    .gauge-ptr{
+      position:absolute;top:-4px;width:4px;height:22px;
+      background:var(--ink);border-radius:2px;
+      transform:translateX(-50%);transition:left .6s ease;
+    }
+    .gauge-labels{display:flex;justify-content:space-between;font-size:.68rem;color:var(--muted)}
+
+    /* Footer */
+    footer{border-top:1px solid var(--border);padding:2.5rem 3rem;background:var(--bg);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+    .flogo{display:flex;align-items:center;gap:.5rem;font-family:var(--fd);font-weight:700;font-size:1.1rem;color:var(--ink)}
+    .fpaw{width:28px;height:28px;background:var(--sage);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.8rem}
+    .ftxt{font-size:.75rem;color:var(--muted)}
+
+    /* Anims */
+    @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+    .tcard{animation:fadeUp .4s ease both}
+    .tcard:nth-child(1){animation-delay:.04s}.tcard:nth-child(2){animation-delay:.08s}.tcard:nth-child(3){animation-delay:.12s}
+    .tcard:nth-child(4){animation-delay:.16s}.tcard:nth-child(5){animation-delay:.20s}.tcard:nth-child(6){animation-delay:.24s}
+    .tcard:nth-child(7){animation-delay:.28s}.tcard:nth-child(8){animation-delay:.32s}.tcard:nth-child(9){animation-delay:.36s}
+    .tcard:nth-child(10){animation-delay:.40s}
+
+    @media(max-width:768px){
+      nav,footer{padding:1rem 1.5rem}
+      .hero{grid-template-columns:1fr;padding:3rem 1.5rem 2rem;gap:2rem}
+      .hero-art{align-items:center}.art-card:nth-child(2){margin-left:0}
+      .tools-section{padding:3rem 1.5rem 4rem}
+      .row2{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo"><div class="logo-paw">🐾</div>PawDesk</div>
+  <div class="nav-right"><div class="nav-chip">Free · No Signup</div></div>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">🐾 For dog & cat parents</div>
+    <h1>Every tool your<br/><em>pet needs</em><br/>you to have.</h1>
+    <p class="hero-sub">10 free calculators for American pet parents. Food portions, vet costs, vaccine schedules, age charts and more. Because your pet deserves the best care.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.querySelector('.tools-section').scrollIntoView({behavior:'smooth'})">Explore Tools 🐾</button>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-item"><span class="trust-icon">✓</span>No ads</div>
+      <div class="trust-item"><span class="trust-icon">✓</span>No signup</div>
+      <div class="trust-item"><span class="trust-icon">✓</span>Vet-informed</div>
+      <div class="trust-item"><span class="trust-icon">✓</span>Dog & Cat</div>
+    </div>
+  </div>
+  <div class="hero-art">
+    <div class="art-card">
+      <div class="art-icon">🍽️</div>
+      <div><div class="art-label">Daily Food</div><div class="art-val">1.5 cups / day</div></div>
+    </div>
+    <div class="art-card">
+      <div class="art-icon">🎂</div>
+      <div><div class="art-label">Pet Age</div><div class="art-val">3 yrs = 28 human yrs</div></div>
+    </div>
+    <div class="art-card">
+      <div class="art-icon">💉</div>
+      <div><div class="art-label">Next Vaccine</div><div class="art-val">Rabies — Due in 3mo</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="tools-section">
+  <div class="ts-inner">
+    <div class="ts-head">
+      <div class="ts-eyebrow">All tools · 100% free</div>
+      <div class="ts-title">The complete <em>pet parent</em> toolkit.</div>
+    </div>
+    <div class="tools-grid">
+
+      <button class="tcard tc-sage" onclick="O('food')">
+        <div class="tc-num">01</div>
+        <div class="tc-icon-wrap">🍽️</div>
+        <div class="tc-name">Daily Food Calculator</div>
+        <div class="tc-desc">How much to feed your dog or cat per day based on weight, age, and activity level.</div>
+        <span class="tc-badge">Nutrition</span>
+      </button>
+
+      <button class="tcard tc-warm" onclick="O('age')">
+        <div class="tc-num">02</div>
+        <div class="tc-icon-wrap">🎂</div>
+        <div class="tc-name">Pet Age in Human Years</div>
+        <div class="tc-desc">The real formula (not the 7× myth). Accurate dog & cat age converter by breed size.</div>
+        <span class="tc-badge">Most used</span>
+      </button>
+
+      <button class="tcard tc-blush" onclick="O('vet')">
+        <div class="tc-num">03</div>
+        <div class="tc-icon-wrap">🏥</div>
+        <div class="tc-name">Vet Visit Cost Estimator</div>
+        <div class="tc-desc">Estimate your vet bill before you go. Routine checkups, procedures, and emergency costs.</div>
+        <span class="tc-badge">Finance</span>
+      </button>
+
+      <button class="tcard tc-sky" onclick="O('vaccine')">
+        <div class="tc-num">04</div>
+        <div class="tc-icon-wrap">💉</div>
+        <div class="tc-name">Vaccination Schedule</div>
+        <div class="tc-desc">Get a complete recommended vaccine timeline for your pet's age and lifestyle.</div>
+        <span class="tc-badge">Health</span>
+      </button>
+
+      <button class="tcard tc-sage" onclick="O('weight')">
+        <div class="tc-num">05</div>
+        <div class="tc-icon-wrap">⚖️</div>
+        <div class="tc-name">Ideal Weight Checker</div>
+        <div class="tc-desc">Is your dog or cat at a healthy weight? Check against breed standards with a visual gauge.</div>
+        <span class="tc-badge">Health</span>
+      </button>
+
+      <button class="tcard tc-warm" onclick="O('cost')">
+        <div class="tc-num">06</div>
+        <div class="tc-icon-wrap">💰</div>
+        <div class="tc-name">Annual Pet Cost Calculator</div>
+        <div class="tc-desc">Total yearly cost of owning a dog or cat. Food, vet, grooming, insurance and more.</div>
+        <span class="tc-badge">Finance</span>
+      </button>
+
+      <button class="tcard tc-blush" onclick="O('flea')">
+        <div class="tc-num">07</div>
+        <div class="tc-icon-wrap">🦟</div>
+        <div class="tc-name">Flea & Tick Treatment</div>
+        <div class="tc-desc">Correct dosage for your pet's weight. Treatment schedule and product type guide.</div>
+        <span class="tc-badge">Prevention</span>
+      </button>
+
+      <button class="tcard tc-sky" onclick="O('water')">
+        <div class="tc-num">08</div>
+        <div class="tc-icon-wrap">💧</div>
+        <div class="tc-name">Pet Water Intake</div>
+        <div class="tc-desc">How much water your dog or cat needs per day. Includes activity and weather adjustments.</div>
+        <span class="tc-badge">Nutrition</span>
+      </button>
+
+      <button class="tcard tc-sage" onclick="O('preg')">
+        <div class="tc-num">09</div>
+        <div class="tc-icon-wrap">🍼</div>
+        <div class="tc-name">Dog Pregnancy Calculator</div>
+        <div class="tc-desc">Estimate due date, litter size range, and week-by-week pregnancy milestones.</div>
+        <span class="tc-badge">Breeding</span>
+      </button>
+
+      <button class="tcard tc-warm" onclick="O('insurance')">
+        <div class="tc-num">10</div>
+        <div class="tc-icon-wrap">🛡️</div>
+        <div class="tc-name">Pet Insurance Estimator</div>
+        <div class="tc-desc">Monthly premium estimate and break-even calculator. Is pet insurance worth it for you?</div>
+        <span class="tc-badge">Finance</span>
+      </button>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="flogo"><div class="fpaw">🐾</div>PawDesk</div>
+  <div class="ftxt">Free for pet parents · No data collected · Built with love 🐶🐱</div>
+</footer>
+
+<!-- PANEL -->
+<div class="pw" id="PW">
+  <div class="pbg" onclick="C()"></div>
+  <div class="panel">
+    <div class="phandle"></div>
+    <div class="phead"><div class="ptitle" id="PT"></div><button class="px" onclick="C()">✕</button></div>
+    <div class="pbody" id="PB"></div>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+
+function RC(icon,val,det,lbl,tip){
+  return`<div class="rcard">
+    <div class="rcard-top">
+      <span class="r-icon">${icon}</span>
+      <div class="r-label">${lbl}</div>
+      <div class="r-value">${val}</div>
+      <div class="r-detail">${det}</div>
+    </div>
+    <div class="rcard-bottom"><div class="r-tip">💡 ${tip}</div></div>
+  </div>`;
+}
+
+const TOOLS={
+
+  // 1. FOOD CALCULATOR
+  food:{t:'🍽️ Daily Food Calculator',h:()=>`
+    <div class="row2">
+      <div class="field"><label>Pet type</label><select id="ptype"><option value="dog">Dog</option><option value="cat">Cat</option></select></div>
+      <div class="field"><label>Current weight (lbs)</label><input type="number" id="pw" placeholder="25"/></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label>Age</label><select id="page"><option value="puppy">Puppy / Kitten (under 1yr)</option><option value="adult" selected>Adult (1–7 yrs)</option><option value="senior">Senior (7+ yrs)</option></select></div>
+      <div class="field"><label>Activity level</label><select id="pact"><option value="low">Low (mostly indoor)</option><option value="med" selected>Moderate</option><option value="high">High (very active)</option></select></div>
+    </div>
+    <div class="field"><label>Food type</label><select id="ftype"><option value="dry">Dry kibble</option><option value="wet">Wet food</option><option value="raw">Raw / fresh</option><option value="mix">Mix of dry + wet</option></select></div>
+    <button class="btn" onclick="cFood()">Calculate Food Portions</button><div id="R"></div>`},
+
+  // 2. PET AGE
+  age:{t:'🎂 Pet Age in Human Years',h:()=>`
+    <div class="row2">
+      <div class="field"><label>Pet type</label><select id="at"><option value="dog">Dog</option><option value="cat">Cat</option></select></div>
+      <div class="field"><label>Pet's age (years)</label><input type="number" id="pa" placeholder="3" step=".5" min="0" max="25"/></div>
+    </div>
+    <div class="field" id="breedField"><label>Dog size (affects aging)</label>
+      <select id="bsize">
+        <option value="small">Small (under 20 lbs)</option>
+        <option value="medium" selected>Medium (20–50 lbs)</option>
+        <option value="large">Large (50–90 lbs)</option>
+        <option value="giant">Giant (90+ lbs)</option>
+      </select>
+    </div>
+    <button class="btn" onclick="cAge()">Convert Age</button><div id="R"></div>`},
+
+  // 3. VET COST
+  vet:{t:'🏥 Vet Visit Cost Estimator',h:()=>`
+    <div class="row2">
+      <div class="field"><label>Pet type</label><select id="vpt"><option value="dog">Dog</option><option value="cat">Cat</option></select></div>
+      <div class="field"><label>Visit type</label>
+        <select id="vtype">
+          <option value="routine">Routine checkup</option>
+          <option value="vaccine">Vaccination visit</option>
+          <option value="dental">Dental cleaning</option>
+          <option value="spay">Spay / Neuter</option>
+          <option value="xray">X-ray / Imaging</option>
+          <option value="emergency">Emergency visit</option>
+          <option value="surgery">Surgery</option>
+        </select>
+      </div>
+    </div>
+    <div class="field"><label>Your location</label>
+      <select id="vloc">
+        <option value="rural">Rural / Small town</option>
+        <option value="suburban" selected>Suburban</option>
+        <option value="urban">Urban / Major city</option>
+        <option value="nyc">NYC / SF / LA</option>
+      </select>
+    </div>
+    <button class="btn" style="background:var(--blush)" onclick="cVet()">Estimate Cost</button><div id="R"></div>`},
+
+  // 4. VACCINE SCHEDULE
+  vaccine:{t:'💉 Vaccination Schedule',h:()=>`
+    <div class="row2">
+      <div class="field"><label>Pet type</label><select id="vxpt"><option value="dog">Dog</option><option value="cat">Cat</option></select></div>
+      <div class="field"><label>Current age</label>
+        <select id="vxage">
+          <option value="6w">6 weeks</option><option value="8w">8 weeks</option>
+          <option value="12w">12 weeks</option><option value="16w">16 weeks</option>
+          <option value="1y">1 year</option><option value="adult" selected>Adult (1–7 yrs)</option>
+          <option value="senior">Senior (7+ yrs)</option>
+        </select>
+      </div>
+    </div>
+    <div class="field"><label>Lifestyle</label>
+      <select id="vxlife">
+        <option value="indoor">Mostly indoor</option>
+        <option value="outdoor" selected>Indoor + outdoor</option>
+        <option value="boarding">Boards / daycare</option>
+      </select>
+    </div>
+    <button class="btn" style="background:var(--sky)" onclick="cVax()">Get Schedule</button><div id="R"></div>`},
+
+  // 5. WEIGHT CHECKER
+  weight:{t:'⚖️ Ideal Weight Checker',h:()=>`
+    <div class="field"><label>Pet type</label><select id="wpt"><option value="dog">Dog</option><option value="cat">Cat</option></select></div>
+    <div class="row2">
+      <div class="field"><label>Current weight (lbs)</label><input type="number" id="wt" placeholder="25"/></div>
+      <div class="field"><label>Breed / size</label>
+        <select id="wbreed">
+          <option value="toy">Toy dog (Chihuahua, Pom)</option>
+          <option value="small">Small dog (Beagle, Pug)</option>
+          <option value="medium" selected>Medium dog (Lab, Husky)</option>
+          <option value="large">Large dog (GSD, Retriever)</option>
+          <option value="giant">Giant dog (Great Dane)</option>
+          <option value="cat">Domestic cat</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn" onclick="cWeight()">Check Weight</button><div id="R"></div>`},
+
+  // 6. ANNUAL COST
+  cost:{t:'💰 Annual Pet Cost Calculator',h:()=>`
+    <div class="row2">
+      <div class="field"><label>Pet type</label><select id="cpt"><option value="dog">Dog</option><option value="cat">Cat</option></select></div>
+      <div class="field"><label>Size</label><select id="csize"><option value="small">Small</option><option value="medium" selected>Medium</option><option value="large">Large</option></select></div>
+    </div>
+    <div class="field"><label>Lifestyle</label>
+      <select id="clife">
+        <option value="basic">Basic care (no extras)</option>
+        <option value="standard" selected>Standard (vaccines, grooming, toys)</option>
+        <option value="premium">Premium (insurance, daycare, trainer)</option>
+      </select>
+    </div>
+    <div class="field"><label>Do you have pet insurance?</label>
+      <select id="cins"><option value="no" selected>No</option><option value="basic">Yes — basic plan</option><option value="full">Yes — comprehensive</option></select>
+    </div>
+    <button class="btn" style="background:var(--warm)" onclick="cCost()">Calculate Annual Cost</button><div id="R"></div>`},
+
+  // 7. FLEA & TICK
+  flea:{t:'🦟 Flea & Tick Dosage Guide',h:()=>`
+    <div class="row2">
+      <div class="field"><label>Pet type</label><select id="fpt"><option value="dog">Dog</option><option value="cat">Cat</option></select></div>
+      <div class="field"><label>Pet weight (lbs)</label><input type="number" id="fw" placeholder="25"/></div>
+    </div>
+    <div class="field"><label>Treatment type</label>
+      <select id="ftreat">
+        <option value="topical">Topical (spot-on)</option>
+        <option value="oral">Oral (chewable)</option>
+        <option value="collar">Flea collar</option>
+        <option value="spray">Spray</option>
+      </select>
+    </div>
+    <div class="field"><label>Your region risk level</label>
+      <select id="frisk">
+        <option value="low">Low (cold climate, mostly indoor)</option>
+        <option value="med" selected>Moderate (suburban, seasonal)</option>
+        <option value="high">High (warm climate, wooded area)</option>
+      </select>
+    </div>
+    <button class="btn" style="background:var(--blush)" onclick="cFlea()">Get Dosage Guide</button><div id="R"></div>`},
+
+  // 8. WATER INTAKE
+  water:{t:'💧 Pet Water Intake Calculator',h:()=>`
+    <div class="row2">
+      <div class="field"><label>Pet type</label><select id="h2opt"><option value="dog">Dog</option><option value="cat">Cat</option></select></div>
+      <div class="field"><label>Weight (lbs)</label><input type="number" id="h2owt" placeholder="25"/></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label>Activity level</label>
+        <select id="h2oact"><option value="low">Low</option><option value="med" selected>Moderate</option><option value="high">Very active</option></select>
+      </div>
+      <div class="field"><label>Weather</label>
+        <select id="h2owx"><option value="cool">Cool / indoor</option><option value="warm" selected>Warm</option><option value="hot">Hot summer</option></select>
+      </div>
+    </div>
+    <div class="field"><label>Food type</label>
+      <select id="h2of"><option value="dry" selected>Dry kibble (needs more water)</option><option value="wet">Wet food (already has moisture)</option></select>
+    </div>
+    <button class="btn" style="background:var(--sky)" onclick="cWater()">Calculate Water Needs</button><div id="R"></div>`},
+
+  // 9. DOG PREGNANCY
+  preg:{t:'🍼 Dog Pregnancy Calculator',h:()=>`
+    <div class="field"><label>Date of mating / conception</label><input type="date" id="mdate"/></div>
+    <div class="row2">
+      <div class="field"><label>Breed size</label>
+        <select id="psize">
+          <option value="small">Small (under 20 lbs)</option>
+          <option value="medium" selected>Medium (20–50 lbs)</option>
+          <option value="large">Large (50+ lbs)</option>
+        </select>
+      </div>
+      <div class="field"><label>First litter?</label>
+        <select id="pfirst"><option value="yes">Yes — first litter</option><option value="no" selected>No — experienced</option></select>
+      </div>
+    </div>
+    <button class="btn" onclick="cPreg()">Calculate Due Date</button><div id="R"></div>`},
+
+  // 10. PET INSURANCE
+  insurance:{t:'🛡️ Pet Insurance Estimator',h:()=>`
+    <div class="row2">
+      <div class="field"><label>Pet type</label><select id="ipt"><option value="dog">Dog</option><option value="cat">Cat</option></select></div>
+      <div class="field"><label>Pet age</label>
+        <select id="iage"><option value="puppy">Under 1 year</option><option value="young" selected>1–4 years</option><option value="mid">4–8 years</option><option value="senior">8+ years</option></select>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="field"><label>Breed risk</label>
+        <select id="ibreed"><option value="low">Mixed breed / low risk</option><option value="med" selected>Average purebred</option><option value="high">High-risk breed (Bulldog, GSD…)</option></select>
+      </div>
+      <div class="field"><label>Plan type</label>
+        <select id="iplan"><option value="acc">Accident only</option><option value="basic" selected>Accident + illness</option><option value="comp">Comprehensive</option></select>
+      </div>
+    </div>
+    <div class="field"><label>Your average annual vet spend ($)</label><input type="number" id="ispend" placeholder="500"/></div>
+    <button class="btn" style="background:var(--warm)" onclick="cInsurance()">Estimate & Analyze</button><div id="R"></div>`},
+};
+
+function O(k){$('PT').textContent=TOOLS[k].t;$('PB').innerHTML=TOOLS[k].h();$('PW').classList.add('open');}
+function C(){$('PW').classList.remove('open');}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')C();});
+
+// ── 1. Food ──
+function cFood(){
+  const type=$('ptype').value,wt=+$('pw').value,age=$('page').value,act=$('pact').value,ft=$('ftype').value;
+  if(!wt)return;
+  const base=type==='dog'?wt*.03:wt*.025;
+  const ageMult={puppy:1.5,adult:1,senior:.85}[age];
+  const actMult={low:.85,med:1,high:1.2}[act];
+  const lbs=base*ageMult*actMult;
+  const cups=(lbs/.25).toFixed(1);
+  const wetOz=(lbs*16*.8).toFixed(1);
+  let amount,unit,tip;
+  if(ft==='dry'){amount=cups;unit='cups/day';tip='Split into 2 meals. Measure with a proper cup, not a coffee mug.'}
+  else if(ft==='wet'){amount=wetOz;unit='oz/day';tip='Wet food has ~75% moisture. Refrigerate leftovers within 2 hours.'}
+  else if(ft==='raw'){amount=(lbs*16).toFixed(1);unit='oz raw/day';tip='Raw diets should be vet-approved. Ensure proper calcium:phosphorus ratio.'}
+  else{amount=`${(cups*.6).toFixed(1)} cups dry + ${(wetOz*.4).toFixed(0)}oz wet`;unit='per day';tip='Mixing wet and dry is great for hydration and palatability.'}
+  $('R').innerHTML=RC('🍽️',amount,`${unit}<br>For a ${wt} lb ${age} ${type} with ${act} activity.`,`Daily portion (${ft})`,tip);
+}
+
+// ── 2. Age ──
+function cAge(){
+  const type=$('at').value,age=+$('pa').value||0,size=$('bsize').value;
+  if(!age)return;
+  let human;
+  if(type==='cat'){
+    if(age<=1)human=15;
+    else if(age<=2)human=24;
+    else human=24+(age-2)*4;
+  } else {
+    const rates={small:[15,24,28,32,36,40,44,48,52,56,60,64,68],medium:[15,24,28,32,36,42,47,51,55,60],large:[15,24,28,32,36,45,50,55,61,66],giant:[15,22,31,38,45,49,56]};
+    const r=rates[size]||rates.medium;
+    const idx=Math.min(Math.floor(age),r.length-1);
+    human=r[idx]||r[r.length-1]+(age-r.length)*5;
+  }
+  human=Math.round(human);
+  const life=type==='cat'?18:{small:15,medium:13,large:11,giant:9}[size];
+  const pct=Math.round(age/life*100);
+  $('R').innerHTML=RC('🎂',`${human} human yrs`,
+    `Your ${age}-year-old ${type} is like a ${human}-year-old human.<br>That's about ${pct}% of their expected lifespan.`,
+    'Human Age Equivalent',
+    type==='dog'?'Larger breeds age faster than small breeds — giant dogs are seniors by age 5.':'Cats aged 15+ are considered geriatric. Regular vet checkups every 6 months recommended.');
+}
+
+// ── 3. Vet cost ──
+function cVet(){
+  const pt=$('vpt').value,vt=$('vtype').value,loc=$('vloc').value;
+  const base={routine:[50,80],vaccine:[60,100],dental:[200,600],spay:[200,500],xray:[150,400],emergency:[500,1500],surgery:[800,3000]};
+  const locMult={rural:.8,suburban:1,urban:1.3,nyc:1.6};
+  const [lo,hi]=base[vt];
+  const mult=locMult[loc];
+  const estLo=Math.round(lo*mult),estHi=Math.round(hi*mult);
+  const tips={routine:'Bring a list of questions. Annual wellness bloodwork is worth it for dogs over 7.',vaccine:'Ask about titer testing instead of repeat vaccines for adult dogs.',dental:'Dental disease affects 80% of dogs by age 3. Annual cleanings prevent major issues.',spay:'Spaying before first heat reduces mammary cancer risk by 99%.',xray:'Ask if the practice has digital X-ray — results are faster and clearer.',emergency:'Emergency vets often cost 2–3× normal rates. An emergency fund of $1,000–2,000 is recommended.',surgery:'Get a written estimate before approving surgery. Ask about payment plans.'};
+  $('R').innerHTML=RC('🏥',`$${fmt(estLo)} – $${fmt(estHi)}`,
+    `Estimated range for ${pt} ${vt.replace(/([A-Z])/g,' $1').toLowerCase()} in a ${loc} area.<br>Prices vary significantly by clinic and region.`,
+    'Estimated Cost Range',tips[vt]||'Always ask for an itemized estimate before any procedure.');
+}
+
+// ── 4. Vaccines ──
+function cVax(){
+  const pt=$('vxpt').value,age=$('vxage').value,life=$('vxlife').value;
+  const dogCore=[
+    {name:'Distemper / Parvo (DA2PP)',freq:'Every 3 years after initial series',status:age==='adult'||age==='senior'?'due':'series'},
+    {name:'Rabies',freq:'Every 1–3 years (by law)',status:'due'},
+    {name:'Bordetella (Kennel Cough)',freq:'Every 6–12 months',status:life==='boarding'?'due':'optional'},
+    {name:'Leptospirosis',freq:'Annually',status:life==='outdoor'||life==='boarding'?'due':'optional'},
+    {name:'Lyme Disease',freq:'Annually',status:life==='outdoor'?'due':'optional'},
+    {name:'Canine Influenza',freq:'Annually',status:life==='boarding'?'due':'optional'},
+  ];
+  const catCore=[
+    {name:'FVRCP (Distemper)',freq:'Every 3 years after initial series',status:'due'},
+    {name:'Rabies',freq:'Every 1–3 years',status:'due'},
+    {name:'FeLV (Feline Leukemia)',freq:'Annually for outdoor cats',status:life==='outdoor'?'due':'optional'},
+    {name:'FIV',freq:'Based on risk assessment',status:life==='outdoor'?'due':'optional'},
+  ];
+  const schedule=pt==='dog'?dogCore:catCore;
+  const rows=schedule.map(v=>{
+    const cls=v.status==='due'?'due':v.status==='series'?'overdue':'ok';
+    const icon=v.status==='due'?'✓':v.status==='series'?'⚠':'–';
+    return`<tr><td>${v.name}</td><td class="${cls}">${icon} ${v.status==='series'?'Start series':v.status==='due'?'Up to date':'Optional'}</td><td>${v.freq}</td></tr>`;
+  }).join('');
+  $('PB').innerHTML+='';
+  $('R').innerHTML=`<div class="rcard"><div class="rcard-top">
+    <span class="r-icon">💉</span>
+    <div class="r-label">Recommended Schedule — ${age} ${pt}</div>
+    <table class="vtable"><tr><th>Vaccine</th><th>Status</th><th>Frequency</th></tr>${rows}</table>
+    </div><div class="rcard-bottom"><div class="r-tip">💡 Always confirm with your vet. Schedules may vary by state law and pet health history.</div></div></div>`;
+}
+
+// ── 5. Weight ──
+function cWeight(){
+  const wt=+$('wt').value,breed=$('wbreed').value;
+  if(!wt)return;
+  const ranges={toy:[3,7],small:[10,25],medium:[25,65],large:[55,95],giant:[90,150],cat:[7,12]};
+  const names={toy:'Toy dog',small:'Small dog',medium:'Medium dog',large:'Large dog',giant:'Giant dog',cat:'Domestic cat'};
+  const [lo,hi]=ranges[breed];
+  const mid=(lo+hi)/2;
+  const pct=Math.round((wt-lo)/(hi-lo)*100);
+  let status,color,tip;
+  if(wt<lo*.85){status='Underweight';color='var(--sky)';tip='Consult your vet. May need a calorie-dense diet or health screening.';}
+  else if(wt<lo){status='Slightly thin';color='#71b7cd';tip='A little lean. Consider increasing portions slightly or adding a healthy topper.';}
+  else if(wt<=hi){status='Healthy weight ✓';color='var(--sage)';tip='Great job! Maintain current diet and exercise routine.';}
+  else if(wt<=hi*1.15){status='Slightly overweight';color='var(--warm)';tip='Reduce treats and increase exercise. Even 10 minutes more walking daily helps.';}
+  else{status='Overweight';color='var(--blush)';tip='Please consult your vet for a weight management plan. Excess weight stresses joints.';}
+  const gaugePct=Math.max(5,Math.min(95,Math.round((wt/(hi*1.3))*100)));
+  $('R').innerHTML=`<div class="rcard"><div class="rcard-top">
+    <span class="r-icon">⚖️</span>
+    <div class="r-label">Weight Status — ${names[breed]}</div>
+    <div class="r-value" style="color:${color}">${status}</div>
+    <div class="gauge-wrap">
+      <div class="gauge-bar"><div class="gauge-ptr" style="left:${gaugePct}%"></div></div>
+      <div class="gauge-labels"><span>Underweight</span><span>Healthy</span><span>Overweight</span></div>
+    </div>
+    <div class="r-detail">Your pet: <strong>${wt} lbs</strong> · Ideal range: ${lo}–${hi} lbs for ${names[breed].toLowerCase()}</div>
+    </div><div class="rcard-bottom"><div class="r-tip">💡 ${tip}</div></div></div>`;
+}
+
+// ── 6. Annual cost ──
+function cCost(){
+  const pt=$('cpt').value,size=$('csize').value,life=$('clife').value,ins=$('cins').value;
+  const base={dog:{small:{basic:1200,standard:2200,premium:4500},medium:{basic:1500,standard:2800,premium:5500},large:{basic:1800,standard:3200,premium:6500}},cat:{small:{basic:800,standard:1400,premium:2800},medium:{basic:800,standard:1400,premium:2800},large:{basic:900,standard:1600,premium:3200}}};
+  const annual=(base[pt][size]||base[pt].medium)[life];
+  const insCost={no:0,basic:360,full:720}[ins];
+  const total=annual+insCost;
+  const monthly=Math.round(total/12);
+  const breakdown=[
+    {l:'Food',v:pt==='dog'?{small:400,medium:600,large:900}[size]:300},
+    {l:'Vet visits',v:pt==='dog'?400:300},
+    {l:'Grooming',v:life==='basic'?0:pt==='dog'?{small:200,medium:300,large:400}[size]:50},
+    {l:'Toys & supplies',v:life==='basic'?100:200},
+    {l:'Treats',v:100},
+    {l:'Insurance',v:insCost},
+  ];
+  const maxV=Math.max(...breakdown.map(b=>b.v));
+  const bars=breakdown.filter(b=>b.v>0).map(b=>`<div class="cost-bar"><div class="cb-top"><span class="cb-label">${b.l}</span><span class="cb-val">$${fmt(b.v)}/yr</span></div><div class="cb-track"><div class="cb-fill" style="width:${Math.round(b.v/maxV*100)}%"></div></div></div>`).join('');
+  $('R').innerHTML=`<div class="rcard"><div class="rcard-top">
+    <span class="r-icon">💰</span>
+    <div class="r-label">Annual Cost Estimate</div>
+    <div class="r-value">$${fmt(total)}<span style="font-size:1rem;color:var(--muted)"> / year</span></div>
+    <div class="r-detail" style="margin-bottom:1rem">That's <strong>$${fmt(monthly)}/month</strong> · ${life} care level for a ${size} ${pt}</div>
+    ${bars}
+    </div><div class="rcard-bottom"><div class="r-tip">💡 The #1 unexpected cost is emergency vet care. An emergency fund of $1,000–2,000 is recommended.</div></div></div>`;
+}
+
+// ── 7. Flea ──
+function cFlea(){
+  const pt=$('fpt').value,wt=+$('fw').value,treat=$('ftreat').value,risk=$('frisk').value;
+  if(!wt)return;
+  const schedule={low:'Every 3 months',med:'Every 6–8 weeks',high:'Monthly — year round'};
+  const types={topical:{dog:`Apply to skin between shoulder blades. Weight bracket: ${wt<10?'up to 10 lbs':wt<22?'11–22 lbs':wt<44?'23–44 lbs':'45+ lbs'} formula.`,cat:'Use CAT-SPECIFIC topical ONLY. Dog products can be fatal to cats.'},oral:{dog:`Chewable tablet. Weight bracket: ${wt<10?'2.8–5.5 lbs':wt<22?'5.5–22 lbs':wt<44?'22–44 lbs':'44+ lbs'} dose.`,cat:'Oral options include Comfortis. Consult vet for dosing by weight.'},collar:{dog:'Seresto collar effective up to 8 months. Replace if damaged or if pet swims frequently.',cat:'Seresto cat collar. Check fit: 2 fingers should fit under collar.'},spray:{dog:`Apply ${wt<20?'1–2':wt<50?'3–4':'5+'} pumps per treatment. Avoid face and eyes.`,cat:'Spray into gloved hand, apply against fur growth. Never spray near face.'}};
+  $('R').innerHTML=RC('🦟',schedule[risk],
+    `Treatment type: <strong>${treat}</strong><br>${(types[treat]||{})[pt]||'Consult your vet for exact dosing.'}<br><br>Your ${wt} lb ${pt} is in the <strong>${wt<10?'small':wt<25?'medium':wt<50?'large':'extra large'}</strong> weight bracket.`,
+    'Treatment Schedule & Dosage',
+    '⚠️ Never use dog flea products on cats. Check active ingredient — permethrin is toxic to cats.');
+}
+
+// ── 8. Water ──
+function cWater(){
+  const pt=$('h2opt').value,wt=+$('h2owt').value,act=$('h2oact').value,wx=$('h2owx').value,food=$('h2of').value;
+  if(!wt)return;
+  const base=pt==='dog'?wt*.5:wt*.3;
+  const actM={low:.85,med:1,high:1.3}[act];
+  const wxM={cool:.9,warm:1,hot:1.3}[wx];
+  const foodM=food==='wet'?.7:1;
+  const oz=Math.round(base*actM*wxM*foodM);
+  const cups=(oz/8).toFixed(1);
+  $('R').innerHTML=RC('💧',`${oz} oz / day`,
+    `That's ${cups} cups of fresh water daily.<br>For your ${wt} lb ${pt} in ${wx} weather with ${act} activity.`,
+    'Daily Water Intake',
+    pt==='dog'?'Always keep a clean bowl available. Dehydration signs: sunken eyes, dry gums, skin that stays "tented" when pinched.':'Cats are notoriously poor drinkers. A water fountain can increase intake by 50%. Wet food helps significantly.');
+}
+
+// ── 9. Pregnancy ──
+function cPreg(){
+  const d=new Date($('mdate').value);
+  if(isNaN(d))return;
+  const size=$('psize').value,first=$('pfirst').value;
+  const gestDays={small:60,medium:63,large:65}[size];
+  const due=new Date(d.getTime()+gestDays*864e5);
+  const dueStr=due.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  const today=new Date(),daysLeft=Math.max(0,Math.round((due-today)/864e5));
+  const litter={small:first==='yes'?'1–3':'2–5',medium:first==='yes'?'3–6':'4–8',large:first==='yes'?'4–8':'5–10'}[size];
+  const week=Math.min(9,Math.max(1,Math.round((today-d)/864e5/7)+1));
+  const milestones=['Fertilization & implantation','Embryos visible on ultrasound (day 25)','Heartbeats detectable','Rapid fetal growth begins','Skeletal development','Coat and claws forming','Puppies fully formed','Pre-whelping nesting behavior','Whelping (birth)'];
+  $('R').innerHTML=RC('🍼',dueStr,
+    `${daysLeft} days to go · Currently ~week ${week} of pregnancy<br>Expected litter size: <strong>${litter} puppies</strong><br>Week ${week}: ${milestones[week-1]||'Final preparation'}`,
+    'Estimated Due Date',
+    'Set up a whelping box 2 weeks before due date. Increase food by 25–50% in the final 3 weeks. Call your vet immediately if pregnancy exceeds 70 days.');
+}
+
+// ── 10. Insurance ──
+function cInsurance(){
+  const pt=$('ipt').value,age=$('iage').value,breed=$('ibreed').value,plan=$('iplan').value,spend=+$('ispend').value||500;
+  const base={dog:{acc:20,basic:40,comp:65},cat:{acc:15,basic:28,comp:45}};
+  const ageMult={puppy:.9,young:1,mid:1.3,senior:1.8};
+  const breedMult={low:.85,med:1,high:1.4};
+  const monthly=Math.round(base[pt][plan]*ageMult[age]*breedMult[breed]);
+  const annual=monthly*12;
+  const deductible=plan==='acc'?500:plan==='basic'?250:100;
+  const reimbursement=plan==='acc'?80:plan==='basic'?80:90;
+  const breakEven=Math.round((annual+deductible)/reimbursement*100);
+  const worthy=spend>breakEven;
+  $('R').innerHTML=RC('🛡️',`$${monthly}/month`,
+    `$${annual}/year · $${deductible} deductible · ${reimbursement}% reimbursement<br><br>Break-even point: <strong>$${fmt(breakEven)}</strong> in vet bills/year<br>Your current spend: <strong>$${fmt(spend)}</strong>/year<br><br><strong style="color:${worthy?'var(--sage)':'var(--warm)'}">${worthy?'✓ Insurance likely worth it for you':'Borderline — consider an emergency fund instead'}</strong>`,
+    'Monthly Premium Estimate',
+    `${plan==='comp'?'Comprehensive plans cover hereditary conditions — worth it for purebreds.':plan==='basic'?'Accident + illness is the most popular plan. Covers most common vet visits.':'Accident-only is lowest cost but won\'t cover illnesses like cancer or diabetes.'}`);
+}
+</script>
+</body>
+</html>
